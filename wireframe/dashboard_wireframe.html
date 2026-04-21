@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PanganWatch ID - Clickable Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --red: #EF4444;
+      --yellow: #F59E0B;
+      --green: #22C55E;
+      --gray: #6B7280;
+      --blue: #3B82F6;
+      --bg-0: #F9FAFB;
+      --bg-1: #F3F4F6;
+      --bg-2: #E5E7EB;
+      --bg-3: #D1D5DB;
+    }
+
+    body {
+      background: var(--bg-0);
+      color: var(--gray);
+    }
+
+    .card {
+      background: var(--bg-1);
+      border: 1px solid var(--bg-3);
+      border-radius: 0.75rem;
+    }
+
+    .nav-item {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--bg-3);
+      border-radius: 0.5rem;
+      background: var(--bg-0);
+      color: var(--gray);
+      text-align: left;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item.active {
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .btn-blue {
+      border: 1px solid var(--blue);
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--blue);
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.7rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-blue:hover {
+      background: rgba(59, 130, 246, 0.22);
+    }
+
+    .metric-card {
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .metric-card:hover {
+      box-shadow: 0 8px 18px rgba(107, 114, 128, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      line-height: 1;
+      border-radius: 999px;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--bg-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-weight: 600;
+    }
+
+    .badge-neutral {
+      background: var(--bg-2);
+      color: var(--gray);
+      border-color: var(--bg-3);
+    }
+
+    .badge-blue {
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .badge-red {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .badge-yellow {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .badge-green {
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .commodity-toggle,
+    .range-btn {
+      border: 1px solid var(--bg-3);
+      background: var(--bg-0);
+      color: var(--gray);
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .commodity-toggle.active,
+    .range-btn.active {
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .alert-card {
+      border: 1px solid var(--bg-3);
+      border-radius: 0.75rem;
+      padding: 0.7rem;
+      background: var(--bg-0);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .alert-card.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
+    }
+
+    .status-pill {
+      border-radius: 999px;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--bg-3);
+    }
+
+    select {
+      border: 1px solid var(--bg-3);
+      background: var(--bg-0);
+      color: var(--gray);
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.55rem;
+      font-size: 0.82rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--bg-3);
+      padding: 0.45rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--bg-2);
+      font-weight: 700;
+    }
+
+    @media (max-width: 767px) {
+      #layout {
+        display: block;
+      }
+
+      #sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--bg-3);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      #navList {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.2rem;
+      }
+
+      .nav-item {
+        min-width: 118px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="layout" class="min-h-screen flex">
+    <aside id="sidebar" class="md:w-[220px] md:h-screen md:sticky md:top-0 p-4" style="background:#F3F4F6;border-right:1px solid #D1D5DB;">
+      <div class="mb-4">
+        <div class="text-lg font-semibold">PanganWatch ID</div>
+        <p class="text-xs">Clickable Wireframe</p>
+      </div>
+      <nav id="navList" class="space-y-2">
+        <button class="nav-item active" data-page="overviewPage">Overview</button>
+        <button class="nav-item" data-page="eksplorasiPage">Eksplorasi</button>
+        <button class="nav-item" data-page="prediksiPage">Prediksi</button>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-4 md:p-6 space-y-4">
+      <section id="overviewPage" class="page space-y-4">
+        <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-lg font-semibold">Overview and Alert Dashboard</h1>
+            <p class="text-sm">Sistem Prediksi Stabilisasi Harga Pangan</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge badge-neutral">Data: Kemendag</span>
+            <span id="lastUpdateBadge" class="badge badge-neutral">Update: -</span>
+            <button class="btn-blue" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div id="alertBannerContainer"></div>
+
+        <div id="metricGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-5 gap-3">
+          <div class="xl:col-span-3 card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-semibold">Tren Harga Komoditas</h2>
+              <div id="commodityToggleGroup" class="flex flex-wrap gap-2">
+                <button class="commodity-toggle active" data-dataset="Beras">Beras</button>
+                <button class="commodity-toggle active" data-dataset="Cabai">Cabai</button>
+                <button class="commodity-toggle active" data-dataset="Bawang">Bawang</button>
+                <button class="commodity-toggle active" data-dataset="Prediksi Beras">Prediksi Beras</button>
+              </div>
+            </div>
+            <div class="h-[320px]">
+              <canvas id="overviewTrendChart"></canvas>
+            </div>
+          </div>
+
+          <div class="xl:col-span-2 card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold">Alert Aktif</div>
+              <span id="alertCountBadge" class="badge badge-blue">0</span>
+            </div>
+            <div class="flex gap-2">
+              <select>
+                <option>Sort: Severity</option>
+                <option>Sort: Komoditas</option>
+                <option>Sort: Kota</option>
+              </select>
+              <select>
+                <option>Filter: Semua</option>
+                <option>HIGH</option>
+                <option>MEDIUM</option>
+              </select>
+            </div>
+            <div id="alertPanelList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-semibold">Peta Sebaran Harga (Wireframe Placeholder)</h2>
+            <div class="flex gap-2">
+              <select>
+                <option>Beras Premium</option>
+                <option>Beras Medium</option>
+                <option>Cabai Rawit Merah</option>
+              </select>
+              <select>
+                <option>Mode: Harga Aktual</option>
+                <option>Mode: Anomali Score</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="h-40 rounded-lg border-2 border-dashed flex items-center justify-center text-sm" style="border-color:#D1D5DB;background:#F9FAFB;">
+            Placeholder Azure Maps (tanpa API key)
+          </div>
+
+          <div class="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kota</th>
+                  <th>Harga Beras</th>
+                  <th>Status</th>
+                  <th>vs Nasional</th>
+                </tr>
+              </thead>
+              <tbody id="mapTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="eksplorasiPage" class="page hidden space-y-4">
+        <div class="card p-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <select>
+              <option>Komoditas: Semua</option>
+              <option>Beras</option>
+              <option>Cabai</option>
+              <option>Bawang</option>
+            </select>
+            <select>
+              <option>Kota: Nasional</option>
+              <option>Manado</option>
+              <option>Medan</option>
+              <option>Jakarta</option>
+            </select>
+            <div id="exploreRangeGroup" class="flex flex-wrap gap-2">
+              <button class="range-btn active" data-range="7H">7H</button>
+              <button class="range-btn" data-range="30H">30H</button>
+              <button class="range-btn" data-range="3B">3B</button>
+              <button class="range-btn" data-range="6B">6B</button>
+              <button class="range-btn" data-range="1T">1T</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
+          <div class="card p-4 space-y-2">
+            <h2 class="font-semibold">Chart A - Rata-rata Harga per Bulan</h2>
+            <div class="h-[300px]">
+              <canvas id="eksplorasiBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card p-4 space-y-2">
+            <h2 class="font-semibold">Chart B - Heatmap Teks (ASCII)</h2>
+            <div class="overflow-x-auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kota</th>
+                    <th>Jan</th>
+                    <th>Feb</th>
+                    <th>Mar</th>
+                    <th>Apr</th>
+                    <th>Mei</th>
+                    <th>Jun</th>
+                  </tr>
+                </thead>
+                <tbody id="heatmapTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="prediksiPage" class="page hidden space-y-4">
+        <div class="card p-4 flex flex-wrap items-center gap-2">
+          <select>
+            <option>Komoditas: Beras Premium</option>
+            <option>Cabai Rawit Merah</option>
+            <option>Bawang Merah</option>
+          </select>
+          <select>
+            <option>Kota: Nasional</option>
+            <option>Manado</option>
+            <option>Medan</option>
+            <option>Papua</option>
+          </select>
+          <span class="badge badge-blue">Model: LSTM + Prophet</span>
+          <span class="badge badge-neutral">RMSE: Rp 420</span>
+          <span class="badge badge-neutral">MAPE: 3.8%</span>
+        </div>
+
+        <div class="card p-4 space-y-2">
+          <h2 class="font-semibold">Prediksi Harga (Historis + Prediksi)</h2>
+          <div class="h-[320px]">
+            <canvas id="prediksiLineChart"></canvas>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div class="card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Skenario Normal</h3>
+              <span class="badge badge-green">AMAN</span>
+            </div>
+            <p>Prediksi: Rp 16.200/kg</p>
+            <p>Perubahan: +1.8% vs baseline</p>
+          </div>
+          <div class="card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Skenario Lebaran</h3>
+              <span class="badge badge-yellow">WASPADA</span>
+            </div>
+            <p>Prediksi: Rp 17.300/kg</p>
+            <p>Perubahan: +8.7% vs baseline</p>
+          </div>
+          <div class="card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Skenario El Nino</h3>
+              <span class="badge badge-red">AKTIF</span>
+            </div>
+            <p>Prediksi: Rp 18.100/kg</p>
+            <p>Perubahan: +14.9% vs baseline</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div class="card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Operasi Pasar</h3>
+              <span class="badge badge-yellow">WASPADA</span>
+            </div>
+            <p>Pemicu: harga > 15% di atas rata-rata 30 hari.</p>
+          </div>
+          <div class="card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Percepatan Impor</h3>
+              <span class="badge badge-red">AKTIF</span>
+            </div>
+            <p>Pemicu: prediksi naik > 20% dalam 14 hari.</p>
+          </div>
+          <div class="card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Subsidi Transportasi</h3>
+              <span class="badge badge-green">AMAN</span>
+            </div>
+            <p>Pemicu: disparitas kota tertinggi vs terendah > 40%.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const MOCK_DATA = {
+      lastUpdate: "20 April 2025",
+      alerts: [
+        { id:1, komoditas:"Cabai Rawit Merah", kota:"Manado", harga:95000,
+          normalHarga:42000, pctAboveNormal:126, anomalyScore:0.94, severity:"HIGH",
+          rekomendasi:"Pertimbangkan operasi pasar segera" },
+        { id:2, komoditas:"Bawang Merah", kota:"Medan", harga:48000,
+          normalHarga:35000, pctAboveNormal:37, anomalyScore:0.71, severity:"MEDIUM",
+          rekomendasi:"Pantau 3 hari ke depan" },
+        { id:3, komoditas:"Beras Premium", kota:"Papua", harga:22000,
+          normalHarga:16000, pctAboveNormal:38, anomalyScore:0.68, severity:"MEDIUM",
+          rekomendasi:"Cek jalur distribusi" }
+      ],
+      metricCards: {
+        mostExpensive: { nama:"Cabai Rawit Merah", harga:"Rp 58.400/kg", change:"+4.2%" },
+        highestCity:   { nama:"Manado", harga:"Rp 95.000/kg", pctAbove:"62%" },
+        anomaliCount:  { count:3, total:9 },
+        riskLevel:     { level:"TINGGI", basis:"LSTM + Prophet" }
+      },
+      trendData: {
+        labels: ["Jan 24","Feb 24","Mar 24","Apr 24","Mei 24","Jun 24",
+                 "Jul 24","Agu 24","Sep 24","Okt 24","Nov 24","Des 24",
+                 "Jan 25","Feb 25","Mar 25","Apr 25"],
+        beras:  [13200,13400,13100,13800,13600,14200,14800,15100,15300,
+                 15000,14800,15200,15800,16100,16400,16200],
+        cabai:  [42000,38000,45000,52000,40000,35000,38000,55000,48000,
+                 42000,50000,65000,58000,52000,48000,58400],
+        bawang: [32000,35000,33000,38000,36000,34000,37000,35000,33000,
+                 38000,42000,40000,37000,35000,38000,41000],
+        predBeras:  [null,null,null,null,null,null,null,null,null,null,
+                     null,null,null,null,null,16200,16500,16800,17100,17000,16800,16600],
+        predLabels: ["Jan 24","Feb 24","Mar 24","Apr 24","Mei 24","Jun 24",
+                     "Jul 24","Agu 24","Sep 24","Okt 24","Nov 24","Des 24",
+                     "Jan 25","Feb 25","Mar 25","Apr 25",
+                     "Apr+1","Apr+2","Apr+3","Apr+4","Apr+5","Apr+6","Apr+7"]
+      },
+      kotaMap: [
+        { nama:"Jakarta",   lat:-6.21,  lon:106.85, hargaBeras:15800, status:"NORMAL" },
+        { nama:"Surabaya",  lat:-7.25,  lon:112.75, hargaBeras:15200, status:"NORMAL" },
+        { nama:"Medan",     lat:3.59,   lon:98.67,  hargaBeras:16800, status:"WASPADA" },
+        { nama:"Makassar",  lat:-5.14,  lon:119.43, hargaBeras:17200, status:"WASPADA" },
+        { nama:"Manado",    lat:1.49,   lon:124.84, hargaBeras:19500, status:"KRITIS"  },
+        { nama:"Bandung",   lat:-6.91,  lon:107.61, hargaBeras:15400, status:"NORMAL" },
+        { nama:"Semarang",  lat:-6.97,  lon:110.42, hargaBeras:15100, status:"NORMAL" },
+        { nama:"Pontianak", lat:-0.02,  lon:109.34, hargaBeras:17800, status:"WASPADA"}
+      ]
+    };
+
+    const COLORS = {
+      red: "#EF4444",
+      yellow: "#F59E0B",
+      green: "#22C55E",
+      gray: "#6B7280",
+      blue: "#3B82F6",
+      bg2: "#E5E7EB"
+    };
+
+    const charts = {
+      overview: null,
+      eksplorasi: null,
+      prediksi: null
+    };
+
+    function formatRupiah(value) {
+      return "Rp " + Number(value).toLocaleString("id-ID");
+    }
+
+    function rgba(hex, alpha) {
+      const h = hex.replace("#", "");
+      const r = parseInt(h.substring(0, 2), 16);
+      const g = parseInt(h.substring(2, 4), 16);
+      const b = parseInt(h.substring(4, 6), 16);
+      return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+    }
+
+    function getSeverityMeta(severity) {
+      if (severity === "HIGH") {
+        return { color: COLORS.red, bg: rgba(COLORS.red, 0.14), label: "HIGH" };
+      }
+      if (severity === "MEDIUM") {
+        return { color: COLORS.yellow, bg: rgba(COLORS.yellow, 0.14), label: "MEDIUM" };
+      }
+      return { color: COLORS.green, bg: rgba(COLORS.green, 0.14), label: "LOW" };
+    }
+
+    function getStatusMeta(status) {
+      if (status === "KRITIS") {
+        return { color: COLORS.red, bg: rgba(COLORS.red, 0.14) };
+      }
+      if (status === "WASPADA") {
+        return { color: COLORS.yellow, bg: rgba(COLORS.yellow, 0.14) };
+      }
+      return { color: COLORS.green, bg: rgba(COLORS.green, 0.14) };
+    }
+
+    function padSeries(source, totalLength) {
+      const out = source.slice();
+      while (out.length < totalLength) {
+        out.push(null);
+      }
+      return out;
+    }
+
+    function renderAlertBanner() {
+      const container = document.getElementById("alertBannerContainer");
+      const highAlerts = MOCK_DATA.alerts.filter(function (a) {
+        return a.severity === "HIGH";
+      });
+
+      if (!highAlerts.length) {
+        container.innerHTML = "";
+        return;
+      }
+
+      container.innerHTML = "";
+      const banner = document.createElement("div");
+      banner.className = "card p-3 flex items-center justify-between gap-2";
+      banner.style.background = rgba(COLORS.red, 0.12);
+      banner.style.borderColor = COLORS.red;
+
+      const left = document.createElement("div");
+      left.className = "text-sm font-semibold";
+      left.style.color = COLORS.red;
+      left.textContent = "Peringatan: " + highAlerts.length + " komoditas severity HIGH terdeteksi anomali harga.";
+
+      const right = document.createElement("button");
+      right.className = "btn-blue";
+      right.type = "button";
+      right.textContent = "Lihat detail";
+
+      banner.appendChild(left);
+      banner.appendChild(right);
+      container.appendChild(banner);
+    }
+
+    function renderMetricCards() {
+      const grid = document.getElementById("metricGrid");
+      const m = MOCK_DATA.metricCards;
+
+      const changeColor = m.mostExpensive.change.trim().startsWith("+") ? COLORS.red : COLORS.green;
+      const riskBadgeClass = m.riskLevel.level === "TINGGI" ? "badge-red" : m.riskLevel.level === "SEDANG" ? "badge-yellow" : "badge-green";
+
+      grid.innerHTML = ""
+        + '<div class="card metric-card p-4">'
+        + '  <div class="text-xs">Komoditas paling mahal hari ini</div>'
+        + '  <div class="text-base font-semibold mt-1">' + m.mostExpensive.nama + '</div>'
+        + '  <div class="text-sm mt-1">' + m.mostExpensive.harga + '</div>'
+        + '  <div class="text-xs mt-2" style="color:' + changeColor + '">vs kemarin: ' + m.mostExpensive.change + '</div>'
+        + '</div>'
+
+        + '<div class="card metric-card p-4">'
+        + '  <div class="text-xs">Kota dengan harga tertinggi (beras)</div>'
+        + '  <div class="text-base font-semibold mt-1">' + m.highestCity.nama + '</div>'
+        + '  <div class="text-sm mt-1">' + m.highestCity.harga + '</div>'
+        + '  <div class="text-xs mt-2" style="color:' + COLORS.yellow + '">' + m.highestCity.pctAbove + ' di atas rata-rata nasional</div>'
+        + '</div>'
+
+        + '<div class="card metric-card p-4">'
+        + '  <div class="text-xs">Anomali terdeteksi</div>'
+        + '  <div class="text-2xl font-semibold mt-1">' + m.anomaliCount.count + '</div>'
+        + '  <div class="text-xs mt-2">dari ' + m.anomaliCount.total + ' komoditas dipantau</div>'
+        + '</div>'
+
+        + '<div class="card metric-card p-4">'
+        + '  <div class="text-xs">Prediksi risiko 7 hari ke depan</div>'
+        + '  <div class="mt-1"><span class="badge ' + riskBadgeClass + '">' + m.riskLevel.level + '</span></div>'
+        + '  <div class="text-xs mt-2">berdasarkan model ' + m.riskLevel.basis + '</div>'
+        + '</div>';
+    }
+
+    function renderOverviewChart() {
+      Chart.defaults.color = COLORS.gray;
+      Chart.defaults.font.family = "sans-serif";
+
+      const labels = MOCK_DATA.trendData.predLabels;
+      const beras = padSeries(MOCK_DATA.trendData.beras, labels.length);
+      const cabai = padSeries(MOCK_DATA.trendData.cabai, labels.length);
+      const bawang = padSeries(MOCK_DATA.trendData.bawang, labels.length);
+      const pred = padSeries(MOCK_DATA.trendData.predBeras, labels.length);
+
+      const ctx = document.getElementById("overviewTrendChart").getContext("2d");
+      charts.overview = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: "Beras",
+              data: beras,
+              borderColor: COLORS.green,
+              backgroundColor: "transparent",
+              borderWidth: 2,
+              tension: 0.35,
+              pointRadius: 0
+            },
+            {
+              label: "Cabai",
+              data: cabai,
+              borderColor: COLORS.red,
+              backgroundColor: "transparent",
+              borderWidth: 2,
+              tension: 0.35,
+              pointRadius: 0
+            },
+            {
+              label: "Bawang",
+              data: bawang,
+              borderColor: COLORS.yellow,
+              backgroundColor: "transparent",
+              borderWidth: 2,
+              tension: 0.35,
+              pointRadius: 0
+            },
+            {
+              label: "Prediksi Beras",
+              data: pred,
+              borderColor: COLORS.blue,
+              backgroundColor: "transparent",
+              borderWidth: 2,
+              borderDash: [8, 6],
+              tension: 0.35,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              grid: { color: COLORS.bg2 }
+            },
+            x: {
+              grid: { color: COLORS.bg2 }
+            }
+          }
+        }
+      });
+    }
+
+    function setupCommodityToggle() {
+      const buttons = document.querySelectorAll("#commodityToggleGroup .commodity-toggle");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const label = btn.getAttribute("data-dataset");
+          const index = charts.overview.data.datasets.findIndex(function (ds) {
+            return ds.label === label;
+          });
+
+          if (index === -1) {
+            return;
+          }
+
+          const currentlyVisible = charts.overview.isDatasetVisible(index);
+          charts.overview.setDatasetVisibility(index, !currentlyVisible);
+          charts.overview.update();
+
+          if (currentlyVisible) {
+            btn.classList.remove("active");
+          } else {
+            btn.classList.add("active");
+          }
+        });
+      });
+    }
+
+    function renderAlertPanel() {
+      const list = document.getElementById("alertPanelList");
+      const countBadge = document.getElementById("alertCountBadge");
+      list.innerHTML = "";
+      countBadge.textContent = String(MOCK_DATA.alerts.length);
+
+      MOCK_DATA.alerts.forEach(function (alert) {
+        const meta = getSeverityMeta(alert.severity);
+
+        const card = document.createElement("div");
+        card.className = "alert-card";
+
+        const top = document.createElement("div");
+        top.className = "flex items-center justify-between gap-2";
+
+        const title = document.createElement("div");
+        title.className = "font-semibold text-sm";
+        title.textContent = alert.komoditas + " - " + alert.kota;
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.style.background = meta.bg;
+        badge.style.color = meta.color;
+        badge.style.borderColor = meta.color;
+        badge.textContent = meta.label;
+
+        top.appendChild(title);
+        top.appendChild(badge);
+
+        const harga = document.createElement("div");
+        harga.className = "text-xs mt-2";
+        harga.textContent = "Harga: " + formatRupiah(alert.harga) + " - " + alert.pctAboveNormal + "% di atas normal";
+
+        const rekom = document.createElement("div");
+        rekom.className = "text-xs mt-1";
+        rekom.textContent = alert.rekomendasi;
+
+        const scoreWrap = document.createElement("div");
+        scoreWrap.className = "mt-2";
+
+        const scoreText = document.createElement("div");
+        scoreText.className = "text-xs mb-1";
+        scoreText.textContent = "Anomaly score: " + alert.anomalyScore.toFixed(2);
+
+        const progress = document.createElement("div");
+        progress.style.height = "8px";
+        progress.style.borderRadius = "999px";
+        progress.style.background = "#E5E7EB";
+
+        const progressFill = document.createElement("div");
+        progressFill.style.height = "100%";
+        progressFill.style.width = (alert.anomalyScore * 100) + "%";
+        progressFill.style.borderRadius = "999px";
+        progressFill.style.background = meta.color;
+
+        progress.appendChild(progressFill);
+        scoreWrap.appendChild(scoreText);
+        scoreWrap.appendChild(progress);
+
+        card.appendChild(top);
+        card.appendChild(harga);
+        card.appendChild(rekom);
+        card.appendChild(scoreWrap);
+
+        card.addEventListener("click", function () {
+          document.querySelectorAll("#alertPanelList .alert-card").forEach(function (c) {
+            c.classList.remove("active");
+          });
+          card.classList.add("active");
+        });
+
+        list.appendChild(card);
+      });
+    }
+
+    function renderMapTable() {
+      const tbody = document.getElementById("mapTableBody");
+      const avg = MOCK_DATA.kotaMap.reduce(function (sum, item) {
+        return sum + item.hargaBeras;
+      }, 0) / MOCK_DATA.kotaMap.length;
+
+      tbody.innerHTML = "";
+      MOCK_DATA.kotaMap.forEach(function (item) {
+        const tr = document.createElement("tr");
+        const vs = ((item.hargaBeras - avg) / avg) * 100;
+
+        const statusMeta = getStatusMeta(item.status);
+
+        const statusBadge = '<span class="status-pill" style="background:' + statusMeta.bg + ';color:' + statusMeta.color + ';border-color:' + statusMeta.color + ';">' + item.status + '</span>';
+
+        tr.innerHTML = ""
+          + "<td>" + item.nama + "</td>"
+          + "<td>" + formatRupiah(item.hargaBeras) + "</td>"
+          + "<td>" + statusBadge + "</td>"
+          + "<td>" + (vs >= 0 ? "+" : "") + vs.toFixed(1) + "%</td>";
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderExplorationChart() {
+      const labels = MOCK_DATA.trendData.labels.slice(0, 12);
+      const values = labels.map(function (_, i) {
+        return Math.round((MOCK_DATA.trendData.beras[i] + MOCK_DATA.trendData.cabai[i] + MOCK_DATA.trendData.bawang[i]) / 3);
+      });
+
+      const ctx = document.getElementById("eksplorasiBarChart").getContext("2d");
+      charts.eksplorasi = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: "Rata-rata Harga",
+              data: values,
+              backgroundColor: rgba(COLORS.blue, 0.55),
+              borderColor: COLORS.blue,
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              grid: { color: COLORS.bg2 }
+            },
+            x: {
+              grid: { color: COLORS.bg2 }
+            }
+          }
+        }
+      });
+    }
+
+    function renderHeatmapTable() {
+      const tbody = document.getElementById("heatmapTableBody");
+      tbody.innerHTML = "";
+
+      const avg = MOCK_DATA.kotaMap.reduce(function (sum, item) {
+        return sum + item.hargaBeras;
+      }, 0) / MOCK_DATA.kotaMap.length;
+
+      MOCK_DATA.kotaMap.forEach(function (city, rowIndex) {
+        const tr = document.createElement("tr");
+
+        let rowHtml = "<td>" + city.nama + "</td>";
+        for (let i = 0; i < 6; i += 1) {
+          const val = city.hargaBeras + (i - 2) * 140 + rowIndex * 20;
+          const ratio = ((val - avg) / avg) * 100;
+
+          let symbol = "..";
+          let color = COLORS.green;
+
+          if (ratio > 10) {
+            symbol = "##";
+            color = COLORS.red;
+          } else if (ratio > 4) {
+            symbol = "++";
+            color = COLORS.yellow;
+          }
+
+          rowHtml += '<td style="background:' + rgba(color, 0.24) + ';color:' + color + ';font-weight:700;text-align:center;">' + symbol + '</td>';
+        }
+
+        tr.innerHTML = rowHtml;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPrediksiChart() {
+      const labels = MOCK_DATA.trendData.predLabels;
+      const historical = padSeries(MOCK_DATA.trendData.beras, labels.length);
+      const prediction = padSeries(MOCK_DATA.trendData.predBeras, labels.length);
+
+      const ctx = document.getElementById("prediksiLineChart").getContext("2d");
+      charts.prediksi = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: "Historis",
+              data: historical,
+              borderColor: COLORS.green,
+              backgroundColor: "transparent",
+              borderWidth: 2,
+              tension: 0.35,
+              pointRadius: 0
+            },
+            {
+              label: "Prediksi",
+              data: prediction,
+              borderColor: COLORS.blue,
+              backgroundColor: "transparent",
+              borderWidth: 2,
+              borderDash: [8, 6],
+              tension: 0.35,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top" }
+          },
+          scales: {
+            y: {
+              grid: { color: COLORS.bg2 }
+            },
+            x: {
+              grid: { color: COLORS.bg2 }
+            }
+          }
+        }
+      });
+    }
+
+    function setupNavigation() {
+      const navButtons = document.querySelectorAll("#navList .nav-item");
+      const pages = document.querySelectorAll(".page");
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-page");
+
+          navButtons.forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+
+          pages.forEach(function (page) {
+            page.classList.add("hidden");
+          });
+
+          document.getElementById(target).classList.remove("hidden");
+
+          if (target === "eksplorasiPage" && !charts.eksplorasi) {
+            renderExplorationChart();
+          }
+          if (target === "prediksiPage" && !charts.prediksi) {
+            renderPrediksiChart();
+          }
+
+          setTimeout(function () {
+            Object.keys(charts).forEach(function (key) {
+              if (charts[key]) {
+                charts[key].resize();
+              }
+            });
+          }, 30);
+        });
+      });
+    }
+
+    function setupRangeButtons() {
+      const buttons = document.querySelectorAll("#exploreRangeGroup .range-btn");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          buttons.forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+        });
+      });
+    }
+
+    function init() {
+      document.getElementById("lastUpdateBadge").textContent = "Update: " + MOCK_DATA.lastUpdate;
+
+      renderAlertBanner();
+      renderMetricCards();
+      renderOverviewChart();
+      setupCommodityToggle();
+      renderAlertPanel();
+      renderMapTable();
+      renderHeatmapTable();
+
+      setupNavigation();
+      setupRangeButtons();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
