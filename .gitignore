@@ -70,9 +70,3 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
-
-# Project specific (to avoid pushing local temporary data unless tracked via Git LFS, but LFS handles specific extensions)
-data/interim/*
-!data/interim/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
