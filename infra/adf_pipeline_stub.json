@@ -1,0 +1,152 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": {
+      "type": "string",
+      "defaultValue": "adf-panganwatch"
+    },
+    "triggerStartUtc": {
+      "type": "string",
+      "defaultValue": "2026-01-01T01:00:00Z",
+      "metadata": {
+        "description": "Waktu UTC. 01:00 UTC = 08:00 WIB."
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/DS_Kemendag_Http')]",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "LS_HttpKemendag",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [
+          "HTTP source dataset untuk ingest harian"
+        ],
+        "type": "Binary",
+        "typeProperties": {
+          "location": {
+            "type": "HttpServerLocation",
+            "relativeUrl": ""
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/DS_RawData_Blob')]",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "LS_BlobStorage",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [
+          "Blob sink dataset ke container raw-data"
+        ],
+        "type": "Binary",
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobStorageLocation",
+            "container": "raw-data",
+            "folderPath": "kemendag",
+            "fileName": "harga_harian_latest.csv"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/PL_IngestHargaHarian')]",
+      "dependsOn": [
+        "[concat('Microsoft.DataFactory/factories/datasets/', parameters('factoryName'), '/DS_Kemendag_Http')]",
+        "[concat('Microsoft.DataFactory/factories/datasets/', parameters('factoryName'), '/DS_RawData_Blob')]"
+      ],
+      "properties": {
+        "annotations": [
+          "Pipeline stub ingest harga harian"
+        ],
+        "activities": [
+          {
+            "name": "Copy_HTTP_to_Blob",
+            "type": "Copy",
+            "dependsOn": [],
+            "policy": {
+              "timeout": "0.12:00:00",
+              "retry": 1,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "typeProperties": {
+              "source": {
+                "type": "BinarySource",
+                "httpRequestTimeout": "00:01:40"
+              },
+              "sink": {
+                "type": "BinarySink"
+              },
+              "enableStaging": false
+            },
+            "inputs": [
+              {
+                "referenceName": "DS_Kemendag_Http",
+                "type": "DatasetReference"
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "DS_RawData_Blob",
+                "type": "DatasetReference"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/triggers",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/TR_Daily0800')]",
+      "dependsOn": [
+        "[concat('Microsoft.DataFactory/factories/pipelines/', parameters('factoryName'), '/PL_IngestHargaHarian')]"
+      ],
+      "properties": {
+        "annotations": [
+          "Trigger harian jam 08:00 WIB"
+        ],
+        "type": "ScheduleTrigger",
+        "typeProperties": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "[parameters('triggerStartUtc')]",
+            "timeZone": "UTC",
+            "schedule": {
+              "hours": [
+                1
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          }
+        },
+        "pipelines": [
+          {
+            "pipelineReference": {
+              "referenceName": "PL_IngestHargaHarian",
+              "type": "PipelineReference"
+            },
+            "parameters": {}
+          }
+        ]
+      }
+    }
+  ]
+}

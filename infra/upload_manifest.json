@@ -1,0 +1,141 @@
+{
+  "uploaded_at": "2026-04-21T02:20:31.770683+00:00",
+  "total_files": 15,
+  "files": [
+    {
+      "local_path": "./data/raw/harga_pangan_kemendag_2022.csv",
+      "container": "raw-data",
+      "blob_name": "kemendag/harga_2022.csv",
+      "size_kb": 0.1,
+      "md5": "e3fb822890a44a012b06a1da866de078",
+      "uploaded_at": "2026-04-21T02:07:48.292621+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/raw-data/kemendag/harga_2022.csv"
+    },
+    {
+      "local_path": "./data/raw/harga_pangan_kemendag_2023.csv",
+      "container": "raw-data",
+      "blob_name": "kemendag/harga_2023.csv",
+      "size_kb": 0.1,
+      "md5": "e3fb822890a44a012b06a1da866de078",
+      "uploaded_at": "2026-04-21T02:07:48.362986+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/raw-data/kemendag/harga_2023.csv"
+    },
+    {
+      "local_path": "./data/raw/harga_pangan_kemendag_2024.csv",
+      "container": "raw-data",
+      "blob_name": "kemendag/harga_2024.csv",
+      "size_kb": 115364.0,
+      "md5": "0ccc2f7738b39f7b16805b514e807359",
+      "uploaded_at": "2026-04-21T02:09:25.716431+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/raw-data/kemendag/harga_2024.csv"
+    },
+    {
+      "local_path": "./data/raw/cuaca_bmkg_kota.csv",
+      "container": "raw-data",
+      "blob_name": "bmkg/cuaca_kota.csv",
+      "size_kb": 16.7,
+      "md5": "862375fed93b53ca8458f18aded653b5",
+      "uploaded_at": "2026-04-21T02:09:25.794828+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/raw-data/bmkg/cuaca_kota.csv"
+    },
+    {
+      "local_path": "./data/raw/produksi_padi_bps.csv",
+      "container": "raw-data",
+      "blob_name": "bps/produksi_padi.csv",
+      "size_kb": 15.4,
+      "md5": "c430a0b80be18289e8557956d134f398",
+      "uploaded_at": "2026-04-21T02:09:25.867814+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/raw-data/bps/produksi_padi.csv"
+    },
+    {
+      "local_path": "./data/raw/kalender_musiman.csv",
+      "container": "raw-data",
+      "blob_name": "kalender/musiman.csv",
+      "size_kb": 2.0,
+      "md5": "7fd975e4849ef017fea58162d3a94921",
+      "uploaded_at": "2026-04-21T02:09:25.933062+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/raw-data/kalender/musiman.csv"
+    },
+    {
+      "local_path": "./data/processed/harga_pangan_master.parquet",
+      "container": "processed-data",
+      "blob_name": "master/harga_master.parquet",
+      "size_kb": 2687.6,
+      "md5": "46a8a5e10f1e2560416414d400c39141",
+      "uploaded_at": "2026-04-21T02:09:28.195672+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/processed-data/master/harga_master.parquet"
+    },
+    {
+      "local_path": "./data/processed/harga_pangan_master.csv",
+      "container": "processed-data",
+      "blob_name": "master/harga_master.csv",
+      "size_kb": 655078.4,
+      "md5": "8452c999105a8598397351a391977102",
+      "uploaded_at": "2026-04-21T02:20:29.904993+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/processed-data/master/harga_master.csv"
+    },
+    {
+      "local_path": "reports/figures/05_korelasi_komoditas.png",
+      "container": "processed-data",
+      "blob_name": "eda_figures/05_korelasi_komoditas.png",
+      "size_kb": 107.9,
+      "md5": "219c756c20df5e9d1025eeac3a29cf6a",
+      "uploaded_at": "2026-04-21T02:20:30.195171+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/processed-data/eda_figures/05_korelasi_komoditas.png"
+    },
+    {
+      "local_path": "reports/figures/02_pola_lebaran.png",
+      "container": "processed-data",
+      "blob_name": "eda_figures/02_pola_lebaran.png",
+      "size_kb": 151.8,
+      "md5": "c61ba85ef859fe243a3d955715096fd4",
+      "uploaded_at": "2026-04-21T02:20:30.518327+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/processed-data/eda_figures/02_pola_lebaran.png"
+    },
+    {
+      "local_path": "reports/figures/04_volatilitas_kota.png",
+      "container": "processed-data",
+      "blob_name": "eda_figures/04_volatilitas_kota.png",
+      "size_kb": 105.0,
+      "md5": "8a9aa2ac5fa92dc33af3609552964967",
+      "uploaded_at": "2026-04-21T02:20:30.690213+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/processed-data/eda_figures/04_volatilitas_kota.png"
+    },
+    {
+      "local_path": "reports/figures/missing_heatmap.png",
+      "container": "processed-data",
+      "blob_name": "eda_figures/missing_heatmap.png",
+      "size_kb": 88.8,
+      "md5": "5117a33c84a99bef3a43671570782be4",
+      "uploaded_at": "2026-04-21T02:20:31.029273+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/processed-data/eda_figures/missing_heatmap.png"
+    },
+    {
+      "local_path": "reports/figures/01_tren_3_komoditas.png",
+      "container": "processed-data",
+      "blob_name": "eda_figures/01_tren_3_komoditas.png",
+      "size_kb": 224.8,
+      "md5": "28b3306a90f93aa38747a2a5bc679e86",
+      "uploaded_at": "2026-04-21T02:20:31.466559+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/processed-data/eda_figures/01_tren_3_komoditas.png"
+    },
+    {
+      "local_path": "reports/figures/06_dampak_el_nino.png",
+      "container": "processed-data",
+      "blob_name": "eda_figures/06_dampak_el_nino.png",
+      "size_kb": 45.0,
+      "md5": "9adb396b18a098628fb6194656fc02a8",
+      "uploaded_at": "2026-04-21T02:20:31.599045+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/processed-data/eda_figures/06_dampak_el_nino.png"
+    },
+    {
+      "local_path": "reports/figures/03_pola_musim_panen.png",
+      "container": "processed-data",
+      "blob_name": "eda_figures/03_pola_musim_panen.png",
+      "size_kb": 135.0,
+      "md5": "3a9c70901ec3d840896f53ace11e5129",
+      "uploaded_at": "2026-04-21T02:20:31.768513+00:00",
+      "blob_url": "https://stpanganwatchd59f5.blob.core.windows.net/processed-data/eda_figures/03_pola_musim_panen.png"
+    }
+  ]
+}
